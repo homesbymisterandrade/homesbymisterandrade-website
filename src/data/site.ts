@@ -9,8 +9,9 @@ export const site = {
   agent: 'Joselito Andrade',
   url: 'https://homesbymisterandrade.com',
   email: 'info@homesbymisterandrade.com',
-  phone: '(000) 000-0000', // TODO real phone
-  phoneHref: 'tel:+10000000000', // TODO real phone, E.164 format
+  phone: '(323) 707-5861',
+  phoneHref: 'tel:+13237075861',
+  whatsapp: '13237075861', // digits only, country code first
   broker: 'Sponsoring Broker Name', // TODO
   txLicense: '000000', // TODO TREC license number
   caLicense: '00000000', // TODO CA DRE number
@@ -28,16 +29,16 @@ export const site = {
 export const years = new Date().getFullYear() - site.since;
 
 /**
- * Stock photography (Pexels license, free for commercial use).
- * Temporary: replace with your own listing or neighborhood photos by
- * dropping files in /public/images and changing the src below.
+ * Photos: real Texas homes in /public/images, plus Pexels stock (free for
+ * commercial use) for the rest. Replace stock by dropping files in
+ * /public/images and changing the src below.
  */
 const px = (id: number, w = 1600) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
 
 export const photos = {
-  hero: { src: px(186077, 2000), alt: { en: 'Suburban family home at sunset', es: 'Casa familiar al atardecer' } },
-  buy: { src: px(3935333, 1200), alt: { en: 'Family home with a two-car garage and front lawn', es: 'Casa familiar con cochera doble y jardín' } },
+  hero: { src: '/images/home-porch.jpg', alt: { en: 'Brick family home with a front porch in Texas', es: 'Casa familiar de ladrillo con porche en Texas' } },
+  buy: { src: '/images/home-street.jpg', alt: { en: 'New homes on a sunny street in a Texas neighborhood', es: 'Casas nuevas en una calle soleada de un vecindario de Texas' } },
   sell: { src: px(1396132, 1200), alt: { en: 'Modern home exterior lit at dusk', es: 'Fachada de casa moderna iluminada al anochecer' } },
   protect: { src: px(106399, 1200), alt: { en: 'Two-story home with warm lights in the windows', es: 'Casa de dos pisos con luces encendidas' } },
   relocate: { src: px(3935320, 1200), alt: { en: 'Bright suburban home with a wide lawn', es: 'Casa luminosa con amplio jardín' } },
