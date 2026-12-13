@@ -1,4 +1,13 @@
-# Local testing of the contact function only: npm run build && npx wrangler pages dev dist
-name = "homesbymisterandrade-website"
+# Cloudflare Pages configuration (source of truth for this project's settings)
+name = "homesbymisterandrade"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+# Contact form email (functions/api/contact.ts)
+# The API token is a secret: set CF_EMAIL_TOKEN in the Cloudflare dashboard,
+# Workers & Pages > homesbymisterandrade > Settings > Variables and secrets.
+[vars]
+NODE_VERSION = "22"
+CF_ACCOUNT_ID = "b75f11b1f182d15a947acd5f766bfd8f"
+CONTACT_TO = "info@homesbymisterandrade.com"
+CONTACT_FROM = "leads@mail.homesbymisterandrade.com"
