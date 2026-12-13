@@ -1,0 +1,24 @@
+---
+/* Floating WhatsApp button. Opens a chat with a pre-filled message in the visitor's language. */
+import { site } from '../data/site';
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const text = {
+  en: { msg: "Hi Mr. Andrade, I found your website and I'd like some information.", label: 'Chat on WhatsApp', short: 'WhatsApp' },
+  es: { msg: 'Hola Mr. Andrade, vi su página web y me gustaría recibir información.', label: 'Escríbenos por WhatsApp', short: 'WhatsApp' },
+}[lang];
+const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text.msg)}`;
+---
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  aria-label={text.label}
+  class="group fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-3 pr-3 text-white shadow-lg shadow-navy/25 transition hover:bg-[#1ebe5b] sm:pr-5"
+>
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" d="M16.04 3C9.4 3 4 8.36 4 14.97c0 2.33.67 4.5 1.84 6.34L4 29l7.9-1.8a12.1 12.1 0 0 0 4.14.73C22.68 27.93 28 22.57 28 15.96S22.68 3 16.04 3zm0 22.75c-1.27 0-2.5-.23-3.66-.7l-.26-.1-4.7 1.07 1.1-4.53-.18-.29a9.67 9.67 0 0 1-1.5-5.2c0-5.4 4.42-9.8 9.2-9.8 5.6 0 9.78 4.4 9.78 9.83 0 5.42-4.38 9.72-9.78 9.72zm5.37-7.3c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.66.15-.19.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.14-1.24-.45-2.36-1.45a8.8 8.8 0 0 1-1.63-2.02c-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.14-.17.19-.29.29-.49.1-.19.05-.36-.03-.51-.07-.15-.65-1.57-.9-2.15-.23-.56-.47-.49-.65-.5h-.56c-.19 0-.5.08-.77.37-.26.29-1 .98-1 2.4 0 1.41 1.03 2.78 1.17 2.97.15.2 2.03 3.1 4.92 4.35.69.3 1.22.47 1.64.6.69.22 1.32.19 1.81.12.55-.08 1.73-.71 1.97-1.39.25-.68.25-1.26.17-1.39-.07-.12-.26-.19-.55-.34z"/>
+  </svg>
+  <span class="hidden text-sm font-bold sm:inline">{text.short}</span>
+</a>
