@@ -1,14 +1,16 @@
 /**
  * Cloudflare Pages Function: POST /api/contact
- * Sends form submissions by email through Resend (https://resend.com, free tier).
+ * Emails each form submission to you through Cloudflare Email Service (Email Sending).
  *
- * Environment variables (Cloudflare dashboard > Workers & Pages > your project > Settings > Variables and Secrets):
- *   RESEND_API_KEY   secret, from resend.com
- *   CONTACT_TO       inbox that receives leads
- *   CONTACT_FROM     verified sender on your domain, e.g. "Website <leads@YOUR-DOMAIN>"
+ * Settings (Cloudflare dashboard > Workers & Pages > homesbymisterandrade > Settings > Variables and Secrets):
+ *   CF_ACCOUNT_ID     your Cloudflare account ID (text)
+ *   CF_EMAIL_TOKEN    API token with "Email Sending: Edit" permission (secret)
+ *   CONTACT_TO        inbox that receives leads (text)
+ *   CONTACT_FROM      sender on your domain, e.g. leads@YOUR-DOMAIN (text)
  */
 interface Env {
-  RESEND_API_KEY: string;
+  CF_ACCOUNT_ID: string;
+  CF_EMAIL_TOKEN: string;
   CONTACT_TO: string;
   CONTACT_FROM: string;
 }
@@ -46,21 +48,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
   const text = fields.map(([k, v]) => `${k}: ${v}`).join('\n');
 
-  if (!env.RESEND_API_KEY) {
+  if (!env.CF_EMAIL_TOKEN || !env.CF_ACCOUNT_ID || !env.CONTACT_TO || !env.CONTACT_FROM) {
     return Response.json({ ok: false, error: 'not-configured' }, { status: 500 });
   }
 
-  const res = await fetch('https://api.resend.com/emails', {
+  const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.CONTACT_FROM,
-      to: [env.CONTACT_TO],
+      from: { address: env.CONTACT_FROM, name: 'Homes by Mr. Andrade Website' },
+      to: env.CONTACT_TO,
       reply_to: email,
       subject: `${type}: ${name}`,
       text,
     }),
   });
 
+  if (!res.ok) console.log('Email send failed', res.status, await res.text());
   return Response.json({ ok: res.ok }, { status: res.ok ? 200 : 502 });
 };
