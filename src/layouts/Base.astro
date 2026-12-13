@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { t, routes, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { lang, route, title, description, image = '/og-image.jpg' } = Astro.props;
+const c = t(lang);
+const pageTitle = title ? `${title} | ${site.name}` : c.meta.title;
+const desc = description ?? c.meta.description;
+const canonical = new URL(routes[route][lang], site.url).href;
+const alt = {
+  en: new URL(routes[route].en, site.url).href,
+  es: new URL(routes[route].es, site.url).href,
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: site.name,
+  founder: { '@type': 'Person', name: site.agent },
+  url: site.url,
+  email: site.email,
+  telephone: site.phone,
+  image: new URL('/images/mr-andrade.jpg', site.url).href,
+  logo: new URL('/brand/hbma-logo-fullcolor.svg', site.url).href,
+  areaServed: ['Houston', 'Katy', 'Cypress', 'The Woodlands', 'Sugar Land', 'Dallas', 'Austin', 'San Antonio', 'Texas'],
+  knowsLanguage: ['en', 'es'],
+  foundingDate: String(site.since),
+};
+---
+<!doctype html>
+<html lang={lang === 'en' ? 'en-US' : 'es-US'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-US" href={alt.en} />
+    <link rel="alternate" hreflang="es-US" href={alt.es} />
+    <link rel="alternate" hreflang="x-default" href={alt.en} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#132238" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, site.url).href} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://images.pexels.com" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2">
+      {lang === 'en' ? 'Skip to content' : 'Ir al contenido'}
+    </a>
+    <Header lang={lang} route={route} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

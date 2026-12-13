@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+const en = lang === 'en';
+---
+<Base lang={lang} route="privacy" title={c.pages.privacyTitle}>
+  <PageHeader eyebrow={site.name} title={c.pages.privacyTitle} />
+  <section class="wrap max-w-3xl space-y-5 py-16 text-[1.02rem] leading-relaxed text-slate [&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-navy">
+    {en ? (
+      <>
+        <p>This notice explains how {site.name} collects and uses the information you share through this website.</p>
+        <h2>What we collect</h2>
+        <p>Only what you choose to send us through our forms: your name, email, phone number, property address and message.</p>
+        <h2>How we use it</h2>
+        <p>To answer your request and follow up about your real estate needs. We do not sell or rent your information.</p>
+        <h2>Contact</h2>
+        <p>Questions or deletion requests: <a class="text-cobalt underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </>
+    ) : (
+      <>
+        <p>Este aviso explica cómo {site.name} recopila y usa la información que compartes en este sitio web.</p>
+        <h2>Qué recopilamos</h2>
+        <p>Solo lo que decides enviarnos en nuestros formularios: tu nombre, correo, teléfono, dirección de la propiedad y mensaje.</p>
+        <h2>Cómo la usamos</h2>
+        <p>Para responder a tu solicitud y darte seguimiento sobre tus necesidades inmobiliarias. No vendemos ni rentamos tu información.</p>
+        <h2>Contacto</h2>
+        <p>Preguntas o solicitudes para borrar tus datos: <a class="text-cobalt underline" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </>
+    )}
+    {/* TODO: have the sponsoring broker or an attorney review this notice before launch */}
+  </section>
+</Base>

@@ -1,0 +1,43 @@
+---
+import { photos, years } from '../data/site';
+import { t, r, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+const h = c.hero;
+---
+<section class="relative bg-navy text-white on-dark">
+  <div class="grid lg:min-h-[640px] lg:grid-cols-12">
+    <div class="roofline relative z-10 flex items-center lg:col-span-6">
+      <div class="w-full px-5 py-16 sm:px-8 lg:py-24 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-14">
+        <p class="eyebrow">{h.eyebrow}</p>
+        <h1 class="h-display mt-5">
+          <span class="block">{h.title1}</span>
+          <span class="block text-cobalt-200">{h.title2}</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-white/80">{h.body}</p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href={`${r('services', lang)}#${lang === 'en' ? 'first-time-buyers' : 'primeros-compradores'}`} class="btn-primary">{h.ctaBuy}</a>
+          <a href={`${r('services', lang)}#short-sales`} class="btn-outline-light">{h.ctaProtect}</a>
+        </div>
+        <p class="mt-10 flex items-center gap-3 text-sm font-semibold text-white/70">
+          <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 11 L11 1 L21 11" fill="none" stroke="#8fb3e6" stroke-width="2.4"/></svg>
+          {h.area}
+        </p>
+      </div>
+    </div>
+
+    <div class="relative min-h-[340px] lg:col-span-6">
+      <img src={photos.hero.src} alt={photos.hero.alt[lang]} class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" width="2000" height="1333" />
+      <div class="absolute inset-0 bg-gradient-to-r from-navy/40 via-transparent to-transparent lg:from-navy/60"></div>
+      <!-- portrait card -->
+      <figure class="absolute bottom-0 left-5 hidden w-56 translate-y-10 overflow-hidden rounded-brand bg-white shadow-2xl shadow-navy/30 sm:block lg:-left-10 lg:bottom-14 lg:w-60 lg:translate-y-0">
+        <img src="/images/mr-andrade.jpg" alt="Joselito Andrade" class="aspect-[4/5] w-full object-cover object-top" width="600" height="750" loading="eager" />
+        <figcaption class="px-4 py-3">
+          <span class="block text-sm font-bold text-navy">Joselito Andrade</span>
+          <span class="block text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-slate">{years}+ {lang === 'en' ? 'years helping families' : 'años ayudando a familias'}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

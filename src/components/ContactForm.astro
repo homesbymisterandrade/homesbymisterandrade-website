@@ -1,0 +1,73 @@
+---
+import { site } from '../data/site';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).contact;
+---
+<section class="py-16 lg:py-24">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1 class="h-section mt-4">{c.title}</h1>
+      <p class="mt-6 text-[1.05rem] leading-relaxed text-slate">{c.body}</p>
+      <div class="mt-10 rounded-brand bg-navy p-8 text-white">
+        <p class="text-xs font-semibold uppercase tracking-eyebrow text-cobalt-200">{c.direct}</p>
+        <a href={site.phoneHref} class="mt-4 block text-2xl font-bold hover:text-cobalt-200">{site.phone}</a>
+        <a href={`mailto:${site.email}`} class="mt-2 block break-all text-white/80 hover:text-white">{site.email}</a>
+      </div>
+    </div>
+
+    <form id="contact-form" class="space-y-5 rounded-brand border border-line p-6 sm:p-10 lg:col-span-7" data-lang={lang}>
+      <input type="hidden" name="type" value="contact" />
+      <input type="text" name="company" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+      <div>
+        <label class="label" for="c-name">{c.name}</label>
+        <input id="c-name" name="name" class="field" autocomplete="name" required />
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="label" for="c-email">{c.email}</label>
+          <input id="c-email" name="email" type="email" class="field" autocomplete="email" required />
+        </div>
+        <div>
+          <label class="label" for="c-phone">{c.phone}</label>
+          <input id="c-phone" name="phone" type="tel" class="field" autocomplete="tel" />
+        </div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="label" for="c-interest">{c.interest}</label>
+          <select id="c-interest" name="interest" class="field">
+            {c.interests.map((i) => <option>{i}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="label" for="c-lang">{c.lang}</label>
+          <select id="c-lang" name="lang" class="field">
+            <option value="es" selected={lang === 'es'}>Español</option>
+            <option value="en" selected={lang === 'en'}>English</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="label" for="c-message">{c.message}</label>
+        <textarea id="c-message" name="message" rows="5" class="field"></textarea>
+      </div>
+      <p class="text-xs leading-relaxed text-slate">{c.consent}</p>
+      <button type="submit" class="btn-primary w-full sm:w-auto">{c.send}</button>
+      <p data-status role="status" class="hidden rounded-brand p-4 text-sm font-medium"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { submitForm } from '../scripts/submit';
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (form && topic) {
+    const sel = form.querySelector<HTMLSelectElement>('#c-interest');
+    if (sel) sel.selectedIndex = topic === 'short-sale' ? 3 : topic === 'relocation' ? 4 : 0;
+  }
+  form?.addEventListener('submit', (e) => { e.preventDefault(); if (form.reportValidity()) submitForm(form); });
+</script>

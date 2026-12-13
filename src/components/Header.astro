@@ -1,0 +1,59 @@
+---
+import { site } from '../data/site';
+import LangSwitch from './LangSwitch.astro';
+import { t, r, type Lang, type RouteKey } from '../i18n/ui';
+interface Props { lang: Lang; route: RouteKey }
+const { lang, route } = Astro.props;
+const c = t(lang).nav;
+const links = [
+  { href: `${r('services', lang)}#${lang === 'en' ? 'first-time-buyers' : 'primeros-compradores'}`, label: c.buy },
+  { href: `${r('services', lang)}#${lang === 'en' ? 'sell' : 'vender'}`, label: c.sell },
+  { href: r('services', lang), label: c.services },
+  { href: r('about', lang), label: c.about },
+  { href: r('contact', lang), label: c.contact },
+];
+---
+<header class="sticky top-0 z-40 border-b border-line/80 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6 lg:h-20">
+    <a href={r('home', lang)} class="shrink-0" aria-label={site.name}>
+      <img src="/brand/hbma-logo-fullcolor.svg" alt={site.name} width="96" height="68" class="h-11 w-auto sm:h-12 lg:h-14" />
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class="text-[0.92rem] font-semibold text-navy transition-colors hover:text-cobalt">{l.label}</a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-5 lg:flex">
+      <LangSwitch lang={lang} route={route} />
+      <a href={site.phoneHref} class="text-sm font-bold text-navy hover:text-cobalt">{site.phone}</a>
+      <a href={r('contact', lang)} class="btn-primary !px-5 !py-3">{c.consult}</a>
+    </div>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <LangSwitch lang={lang} route={route} size="sm" />
+      <a href={site.phoneHref} class="grid h-9 w-9 place-items-center rounded-brand border border-line text-navy" aria-label={`${c.call} ${site.phone}`}>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      </a>
+      <button id="menu-btn" type="button" class="rounded-brand bg-navy px-3 py-2 text-xs font-bold uppercase tracking-wider text-white" aria-expanded="false" aria-controls="mobile-nav">{c.menu}</button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" hidden class="border-t border-line bg-white lg:hidden">
+    <nav class="wrap flex flex-col py-4" aria-label="Mobile">
+      {links.map((l) => <a href={l.href} class="border-b border-line py-3.5 text-lg font-semibold">{l.label}</a>)}
+      <a href={r('contact', lang)} class="btn-primary mt-3">{c.consult}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    if (nav) nav.hidden = open;
+  });
+</script>

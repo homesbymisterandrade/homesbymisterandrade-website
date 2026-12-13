@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { t, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang} route="contact" title={t(lang).pages.contactTitle}>
+  <ContactForm lang={lang} />
+</Base>

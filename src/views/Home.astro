@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Paths from '../components/Paths.astro';
+import AboutTeaser from '../components/AboutTeaser.astro';
+import Services from '../components/Services.astro';
+import Valuation from '../components/Valuation.astro';
+import Areas from '../components/Areas.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Resources from '../components/Resources.astro';
+import CtaBand from '../components/CtaBand.astro';
+import type { Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang} route="home">
+  <Hero lang={lang} />
+  <Stats lang={lang} />
+  <Paths lang={lang} />
+  <AboutTeaser lang={lang} />
+  <Services lang={lang} />
+  <Valuation lang={lang} />
+  <Areas lang={lang} />
+  <Testimonials lang={lang} />
+  <Resources lang={lang} />
+  <CtaBand lang={lang} />
+</Base>

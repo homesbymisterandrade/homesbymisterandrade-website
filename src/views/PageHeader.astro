@@ -1,0 +1,9 @@
+---
+const { eyebrow, title } = Astro.props as { eyebrow: string; title: string };
+---
+<section class="on-dark roofline bg-navy py-16 text-white lg:py-20">
+  <div class="wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="h-display mt-4 max-w-3xl">{title}</h1>
+  </div>
+</section>

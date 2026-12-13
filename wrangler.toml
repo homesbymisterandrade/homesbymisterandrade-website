@@ -1,0 +1,4 @@
+# Local testing of the contact function only: npm run build && npx wrangler pages dev dist
+name = "homesbymisterandrade-website"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"

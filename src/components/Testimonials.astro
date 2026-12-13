@@ -1,0 +1,23 @@
+---
+/* Renders only when real testimonials exist in src/i18n/ui.ts */
+import { t, testimonials, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = t(lang).testimonials;
+---
+{testimonials.length > 0 && (
+  <section class="bg-subtle py-20 lg:py-28">
+    <div class="wrap">
+      <p class="eyebrow">{x.eyebrow}</p>
+      <h2 class="h-section mt-4">{x.title}</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {testimonials.map((q) => (
+          <figure class="rounded-brand bg-white p-8 ring-1 ring-line" data-reveal>
+            <blockquote class="text-lg leading-relaxed">{q.quote[lang]}</blockquote>
+            <figcaption class="mt-6 text-sm font-bold">{q.name}<span class="block font-medium text-slate">{q.place}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

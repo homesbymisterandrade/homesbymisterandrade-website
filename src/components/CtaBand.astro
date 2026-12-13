@@ -1,0 +1,19 @@
+---
+import { photos, site } from '../data/site';
+import { t, r, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).cta;
+---
+<section class="relative overflow-hidden text-white">
+  <img src={photos.cta.src} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" width="2000" height="1333" />
+  <div class="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40"></div>
+  <div class="wrap relative py-24 lg:py-32" data-reveal>
+    <h2 class="h-section max-w-xl">{c.title}</h2>
+    <p class="mt-5 max-w-lg text-[1.05rem] leading-relaxed text-white/80">{c.body}</p>
+    <div class="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <a href={r('contact', lang)} class="btn-primary">{c.button}</a>
+      <a href={site.phoneHref} class="text-lg font-bold hover:text-cobalt-200">{site.phone}</a>
+    </div>
+  </div>
+</section>

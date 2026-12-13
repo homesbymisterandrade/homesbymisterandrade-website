@@ -1,0 +1,36 @@
+---
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = t(lang).areas;
+---
+<section class="bg-subtle py-20 lg:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-5" data-reveal>
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h2 class="h-section mt-4">{a.title}</h2>
+      <p class="mt-6 text-[1.05rem] leading-relaxed text-slate">{a.reloc}</p>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+      <div class="rounded-brand bg-navy p-8 text-white" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-eyebrow text-cobalt-200">{a.core}</p>
+        <ul class="mt-6 space-y-1">
+          {a.coreList.map((x) => <li class="border-b border-white/10 py-3 text-xl font-bold">{x}</li>)}
+        </ul>
+      </div>
+      <div class="flex flex-col rounded-brand bg-white p-8 ring-1 ring-line" data-reveal>
+        <p class="text-xs font-semibold uppercase tracking-eyebrow text-cobalt">{a.state}</p>
+        <ul class="mt-6 space-y-1">
+          {a.stateList.map((x) => <li class="border-b border-line py-3 text-xl font-bold">{x}</li>)}
+        </ul>
+        <div class="mt-auto pt-8">
+          <svg viewBox="0 0 200 70" class="w-full" aria-hidden="true">
+            <path d="M5 65 L45 25 L85 65" fill="none" stroke="#132238" stroke-width="6"/>
+            <path d="M60 45 L100 5 L140 45" fill="none" stroke="#1e5aa8" stroke-width="6"/>
+            <path d="M115 65 L155 25 L195 65" fill="none" stroke="#132238" stroke-width="6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

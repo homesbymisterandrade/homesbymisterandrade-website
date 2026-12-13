@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://homesbymisterandrade.com/sitemap-index.xml

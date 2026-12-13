@@ -1,0 +1,17 @@
+---
+import { years } from '../data/site';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const items = t(lang).stats.map((s) => ({ ...s, value: s.value === 'YEARS+' ? `${years}+` : s.value }));
+---
+<section class="border-b border-line bg-white">
+  <dl class="wrap grid grid-cols-2 gap-y-10 py-14 sm:pt-20 lg:grid-cols-4 lg:py-16">
+    {items.map((s, i) => (
+      <div class:list={['flex flex-col-reverse justify-end px-2 lg:px-8', i > 0 && 'lg:border-l lg:border-line']} data-reveal>
+        <dt class="mt-2 text-sm font-medium text-slate">{s.label}</dt>
+        <dd class="text-4xl font-bold tracking-tight text-navy lg:text-5xl">{s.value}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from './PageHeader.astro';
+import Services from '../components/Services.astro';
+import Paths from '../components/Paths.astro';
+import Valuation from '../components/Valuation.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { t, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const c = t(lang);
+---
+<Base lang={lang} route="services" title={c.pages.servicesTitle}>
+  <PageHeader eyebrow={c.services.eyebrow} title={c.services.intro} />
+  <Services lang={lang} detailed />
+  <Paths lang={lang} />
+  <Valuation lang={lang} />
+  <CtaBand lang={lang} />
+</Base>
